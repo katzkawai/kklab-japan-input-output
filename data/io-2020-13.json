@@ -1,0 +1,577 @@
+{
+  "meta": {
+    "year": 2020,
+    "title": "令和2年（2020年）産業連関表 取引基本表（生産者価格評価表）",
+    "classification": "13部門分類",
+    "unit": "百万円",
+    "source": "総務省",
+    "sourcePage": "https://www.soumu.go.jp/toukei_toukatsu/data/io/2020/io20_00001.html",
+    "sourceFile": "https://www.soumu.go.jp/main_content/000954304.xlsx"
+  },
+  "sectors": [
+    {
+      "code": "01",
+      "name": "農林漁業"
+    },
+    {
+      "code": "02",
+      "name": "鉱業"
+    },
+    {
+      "code": "03",
+      "name": "製造業"
+    },
+    {
+      "code": "04",
+      "name": "建設"
+    },
+    {
+      "code": "05",
+      "name": "電気・ガス・水道"
+    },
+    {
+      "code": "06",
+      "name": "商業"
+    },
+    {
+      "code": "07",
+      "name": "金融・保険"
+    },
+    {
+      "code": "08",
+      "name": "不動産"
+    },
+    {
+      "code": "09",
+      "name": "運輸・郵便"
+    },
+    {
+      "code": "10",
+      "name": "情報通信"
+    },
+    {
+      "code": "11",
+      "name": "公務"
+    },
+    {
+      "code": "12",
+      "name": "サービス"
+    },
+    {
+      "code": "13",
+      "name": "分類不明"
+    }
+  ],
+  "matrix": [
+    [
+      1602758,
+      51,
+      7745768,
+      63381,
+      0,
+      11462,
+      0,
+      403,
+      2049,
+      0,
+      1303,
+      872082,
+      0
+    ],
+    [
+      383,
+      1276,
+      9479221,
+      128398,
+      4815725,
+      162,
+      32,
+      68,
+      181,
+      11,
+      324,
+      3032,
+      1024
+    ],
+    [
+      2730267,
+      28274,
+      119081344,
+      18525162,
+      1444099,
+      2756552,
+      970786,
+      244267,
+      5884391,
+      2487483,
+      2207479,
+      30494134,
+      239107
+    ],
+    [
+      41237,
+      1468,
+      750201,
+      59411,
+      735172,
+      347187,
+      126549,
+      1204183,
+      473908,
+      271478,
+      344051,
+      850044,
+      112875
+    ],
+    [
+      146674,
+      21830,
+      6061965,
+      254028,
+      3045382,
+      2220845,
+      226491,
+      492348,
+      763588,
+      453289,
+      617211,
+      4683580,
+      27471
+    ],
+    [
+      689641,
+      6159,
+      12252998,
+      3413209,
+      197014,
+      891914,
+      190811,
+      137002,
+      1183354,
+      586531,
+      390042,
+      8034319,
+      31459
+    ],
+    [
+      86298,
+      22429,
+      2153441,
+      736362,
+      554554,
+      1799032,
+      2805216,
+      7182202,
+      1342923,
+      341015,
+      773411,
+      2611874,
+      267714
+    ],
+    [
+      6394,
+      5527,
+      715882,
+      358616,
+      188193,
+      3265981,
+      651856,
+      4731865,
+      1337899,
+      1947609,
+      154099,
+      4083761,
+      147810
+    ],
+    [
+      815543,
+      95306,
+      8143375,
+      2926501,
+      806893,
+      4759750,
+      1237556,
+      258586,
+      5683668,
+      1440332,
+      1440278,
+      5835363,
+      394312
+    ],
+    [
+      48642,
+      4756,
+      1549248,
+      579247,
+      434471,
+      3641484,
+      2036754,
+      303347,
+      465642,
+      10685660,
+      1251283,
+      11517467,
+      336104
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      785081
+    ],
+    [
+      371629,
+      29003,
+      10631542,
+      7275363,
+      3089234,
+      7350415,
+      4696183,
+      2657644,
+      7249529,
+      11940632,
+      5170830,
+      29216295,
+      364222
+    ],
+    [
+      68756,
+      4672,
+      898380,
+      1013287,
+      107840,
+      418563,
+      351413,
+      343579,
+      164580,
+      284996,
+      16064,
+      1030323,
+      0
+    ]
+  ],
+  "sectorStats": [
+    {
+      "intermediateSales": 10299257,
+      "domesticFinalDemand": 4282412,
+      "exports": 101237,
+      "finalDemand": 4383649,
+      "imports": -2317095,
+      "output": 12365811,
+      "intermediateInputs": 6608222,
+      "compensation": 2064458,
+      "operatingSurplus": 2067100,
+      "capitalConsumption": 1958673,
+      "indirectTaxes": 323906,
+      "subsidies": -724291,
+      "valueAdded": 5757589,
+      "finalDemandItems": [
+        64640,
+        3752518,
+        0,
+        263091,
+        202163,
+        101237
+      ]
+    },
+    {
+      "intermediateSales": 14429837,
+      "domesticFinalDemand": -21994,
+      "exports": 17191,
+      "finalDemand": -4803,
+      "imports": -13918495,
+      "output": 506539,
+      "intermediateInputs": 220751,
+      "compensation": 99850,
+      "operatingSurplus": 66803,
+      "capitalConsumption": 75525,
+      "indirectTaxes": 32599,
+      "subsidies": -213,
+      "valueAdded": 285788,
+      "finalDemandItems": [
+        -4500,
+        -5127,
+        0,
+        -4978,
+        -7389,
+        17191
+      ]
+    },
+    {
+      "intermediateSales": 187093345,
+      "domesticFinalDemand": 96085013,
+      "exports": 56702218,
+      "finalDemand": 152787231,
+      "imports": -60769350,
+      "output": 279111226,
+      "intermediateInputs": 179463365,
+      "compensation": 46363587,
+      "operatingSurplus": 14787881,
+      "capitalConsumption": 29524182,
+      "indirectTaxes": 6902127,
+      "subsidies": -147777,
+      "valueAdded": 99647861,
+      "finalDemandItems": [
+        1626355,
+        57060339,
+        6309,
+        38749360,
+        -1357350,
+        56702218
+      ]
+    },
+    {
+      "intermediateSales": 5317764,
+      "domesticFinalDemand": 63568716,
+      "exports": 0,
+      "finalDemand": 63568716,
+      "imports": 0,
+      "output": 68886480,
+      "intermediateInputs": 35332965,
+      "compensation": 23677242,
+      "operatingSurplus": 2676446,
+      "capitalConsumption": 3304518,
+      "indirectTaxes": 3318888,
+      "subsidies": -259218,
+      "valueAdded": 33553515,
+      "finalDemandItems": [
+        0,
+        0,
+        0,
+        63568716,
+        0,
+        0
+      ]
+    },
+    {
+      "intermediateSales": 19014702,
+      "domesticFinalDemand": 8715068,
+      "exports": 57688,
+      "finalDemand": 8772756,
+      "imports": -4445,
+      "output": 27783013,
+      "intermediateInputs": 15418577,
+      "compensation": 2355966,
+      "operatingSurplus": 2438893,
+      "capitalConsumption": 6512052,
+      "indirectTaxes": 1075554,
+      "subsidies": -181716,
+      "valueAdded": 12364436,
+      "finalDemandItems": [
+        8287,
+        8843058,
+        -136277,
+        0,
+        0,
+        57688
+      ]
+    },
+    {
+      "intermediateSales": 28004453,
+      "domesticFinalDemand": 58011638,
+      "exports": 6818837,
+      "finalDemand": 64830475,
+      "imports": -116626,
+      "output": 92718302,
+      "intermediateInputs": 27463347,
+      "compensation": 40308050,
+      "operatingSurplus": 9451807,
+      "capitalConsumption": 8898344,
+      "indirectTaxes": 5343749,
+      "subsidies": -65138,
+      "valueAdded": 65254955,
+      "finalDemandItems": [
+        1637654,
+        47700440,
+        9675,
+        8499958,
+        163911,
+        6818837
+      ]
+    },
+    {
+      "intermediateSales": 20676471,
+      "domesticFinalDemand": 16124421,
+      "exports": 1958522,
+      "finalDemand": 18082943,
+      "imports": -2425829,
+      "output": 36333585,
+      "intermediateInputs": 13293647,
+      "compensation": 11035661,
+      "operatingSurplus": 8196493,
+      "capitalConsumption": 2703017,
+      "indirectTaxes": 638800,
+      "subsidies": -410437,
+      "valueAdded": 23039938,
+      "finalDemandItems": [
+        277,
+        16124144,
+        0,
+        0,
+        0,
+        1958522
+      ]
+    },
+    {
+      "intermediateSales": 17595492,
+      "domesticFinalDemand": 72917698,
+      "exports": 36883,
+      "finalDemand": 72954581,
+      "imports": -1480,
+      "output": 90548593,
+      "intermediateInputs": 17555494,
+      "compensation": 5858314,
+      "operatingSurplus": 30543446,
+      "capitalConsumption": 29974369,
+      "indirectTaxes": 6465251,
+      "subsidies": -22318,
+      "valueAdded": 72993099,
+      "finalDemandItems": [
+        0,
+        67578979,
+        4149,
+        5334570,
+        0,
+        36883
+      ]
+    },
+    {
+      "intermediateSales": 33837463,
+      "domesticFinalDemand": 12189182,
+      "exports": 5764037,
+      "finalDemand": 17953219,
+      "imports": -1983795,
+      "output": 49806887,
+      "intermediateInputs": 24551712,
+      "compensation": 16028000,
+      "operatingSurplus": 54546,
+      "capitalConsumption": 7133999,
+      "indirectTaxes": 1800732,
+      "subsidies": -152860,
+      "valueAdded": 25255175,
+      "finalDemandItems": [
+        367660,
+        10755230,
+        85614,
+        912157,
+        68521,
+        5764037
+      ]
+    },
+    {
+      "intermediateSales": 32854105,
+      "domesticFinalDemand": 34450930,
+      "exports": 1393423,
+      "finalDemand": 35844353,
+      "imports": -3722470,
+      "output": 64975988,
+      "intermediateInputs": 30439036,
+      "compensation": 14885834,
+      "operatingSurplus": 8630273,
+      "capitalConsumption": 8210483,
+      "indirectTaxes": 2345524,
+      "subsidies": -438,
+      "valueAdded": 34536952,
+      "finalDemandItems": [
+        181272,
+        16505488,
+        41161,
+        17760677,
+        -37668,
+        1393423
+      ]
+    },
+    {
+      "intermediateSales": 785081,
+      "domesticFinalDemand": 41841721,
+      "exports": 0,
+      "finalDemand": 41841721,
+      "imports": 0,
+      "output": 42626802,
+      "intermediateInputs": 12366375,
+      "compensation": 14470543,
+      "operatingSurplus": 0,
+      "capitalConsumption": 15295775,
+      "indirectTaxes": 74723,
+      "subsidies": 0,
+      "valueAdded": 30260427,
+      "finalDemandItems": [
+        0,
+        1233128,
+        40608593,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "intermediateSales": 90042521,
+      "domesticFinalDemand": 164060243,
+      "exports": 5319577,
+      "finalDemand": 169379820,
+      "imports": -6666925,
+      "output": 252755416,
+      "intermediateInputs": 99232274,
+      "compensation": 106674483,
+      "operatingSurplus": 9432574,
+      "capitalConsumption": 27596122,
+      "indirectTaxes": 8583393,
+      "subsidies": -1136686,
+      "valueAdded": 153523142,
+      "finalDemandItems": [
+        5447223,
+        63813963,
+        73560215,
+        21238842,
+        0,
+        5319577
+      ]
+    },
+    {
+      "intermediateSales": 4702453,
+      "domesticFinalDemand": 1818,
+      "exports": 4303441,
+      "finalDemand": 4305259,
+      "imports": -1272367,
+      "output": 7735345,
+      "intermediateInputs": 2707179,
+      "compensation": 57416,
+      "operatingSurplus": 4451888,
+      "capitalConsumption": 271953,
+      "indirectTaxes": 254354,
+      "subsidies": -22899,
+      "valueAdded": 5028166,
+      "finalDemandItems": [
+        0,
+        1818,
+        0,
+        0,
+        0,
+        4303441
+      ]
+    }
+  ],
+  "totals": {
+    "intermediateTransactions": 464652944,
+    "finalDemand": 654699920,
+    "output": 1026153987,
+    "valueAdded": 561501043
+  },
+  "finalDemandLabels": [
+    "家計外消費支出",
+    "民間消費支出",
+    "一般政府消費支出",
+    "国内総固定資本形成",
+    "在庫純増",
+    "輸出"
+  ]
+}
