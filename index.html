@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="2020年産業連関表の13部門分類を、取引マトリックスと部門別チャートで探索できる可視化サイトです。">
+  <meta name="description" content="総務省「令和2年（2020年）産業連関表」の13部門分類を、取引マトリックス・投入係数・粗付加価値内訳・生産波及効果（レオンチェフ逆行列）で探索できる可視化サイトです。">
   <meta name="theme-color" content="#123f35">
+  <meta property="og:title" content="日本の産業連関表｜産業のつながりを、見る。">
+  <meta property="og:description" content="2020年産業連関表（13部門分類）の産業間取引、最終需要・粗付加価値内訳、レオンチェフ逆行列による生産波及効果をブラウザ上で探索できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
   <title>日本の産業連関表｜産業のつながりを、見る。</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -20,6 +24,8 @@
     </a>
     <nav aria-label="ページ内リンク">
       <a href="#explorer">取引を見る</a>
+      <a href="#breakdown">需要と付加価値</a>
+      <a href="#ripple">波及効果</a>
       <a href="#about">データについて</a>
       <a class="source-link" href="https://www.soumu.go.jp/toukei_toukatsu/data/io/2020/io20_00001.html" target="_blank" rel="noopener">総務省 原表 <span aria-hidden="true">↗</span></a>
     </nav>
@@ -30,9 +36,9 @@
       <div class="hero-copy">
         <p class="eyebrow">2020 INPUT–OUTPUT TABLES</p>
         <h1>産業のつながりを、<br><em>見る。</em></h1>
-        <p class="hero-lead">どの産業が、どの産業に、どれだけの財・サービスを供給しているのか。日本の産業連関表を、13部門の取引マトリックスで探索できます。</p>
+        <p class="hero-lead">どの産業が、どの産業に、どれだけの財・サービスを供給しているのか。日本の産業連関表を、13部門の取引マトリックス・付加価値構造・生産波及効果で探索できます。</p>
         <div class="hero-tags" aria-label="データの条件">
-          <span>2020年</span><span>13部門分類</span><span>生産者価格評価</span>
+          <span>2020年</span><span>13部門分類</span><span>生産者価格評価</span><span>レオンチェフ逆行列</span>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -58,32 +64,33 @@
       <article class="summary-card">
         <p>最終需要額</p>
         <strong id="total-demand">—</strong><span>兆円</span>
-        <small>消費・投資・輸出など</small>
+        <small id="total-demand-note">消費・投資・輸出（輸入控除前）</small>
       </article>
       <article class="summary-card accent">
         <p>粗付加価値額</p>
         <strong id="total-value-added">—</strong><span>兆円</span>
-        <small>雇用者所得・営業余剰など</small>
+        <small id="total-va-note">雇用者所得・営業余剰・家計外消費など</small>
       </article>
     </section>
 
-    <section class="explorer" id="explorer">
+    <section class="explorer" id="explorer" aria-labelledby="explorer-title">
       <div class="section-heading">
         <div>
           <p class="section-number">01 / TRANSACTION MATRIX</p>
-          <h2>13部門の取引マトリックス</h2>
+          <h2 id="explorer-title">13部門の取引マトリックス</h2>
         </div>
-        <p class="reading-guide"><span aria-hidden="true">→</span> 行が「売り手」、列が「買い手」です。<br>色が濃いほど、取引の規模が大きくなります。</p>
+        <p class="reading-guide"><span aria-hidden="true">→</span> 行が「売り手」、列が「買い手」です。<br>色が濃いほど値が大きく、行・列の見出しから部門を切り替えられます。</p>
       </div>
 
       <div class="toolbar">
         <div class="segmented" role="group" aria-label="表示指標">
           <button type="button" class="active" data-mode="value" aria-pressed="true">取引額</button>
-          <button type="button" data-mode="input" aria-pressed="false">買い手内の構成比</button>
-          <button type="button" data-mode="output" aria-pressed="false">売り手内の構成比</button>
+          <button type="button" data-mode="coefficient" aria-pressed="false">投入係数</button>
+          <button type="button" data-mode="input" aria-pressed="false">買い手内構成比</button>
+          <button type="button" data-mode="output" aria-pressed="false">売り手内構成比</button>
         </div>
         <label class="sector-picker">注目する部門
-          <select id="sector-select" aria-label="注目する部門"></select>
+          <select id="sector-select"></select>
         </label>
       </div>
 
@@ -100,12 +107,17 @@
             <div class="legend" aria-label="色の凡例">
               <span>小</span><div class="legend-gradient"></div><span>大</span>
               <output id="legend-max"></output>
+              <span class="legend-scale">（平方根スケール）</span>
             </div>
-            <p>セルを選択すると取引内容を表示します</p>
+            <p>セルのクリック・矢印キーで詳細を確認できます</p>
           </div>
           <div class="cell-readout" id="cell-readout" aria-live="polite">
             <span class="readout-icon" aria-hidden="true">↗</span>
-            <div><small>取引を選択</small><strong>マトリックスのセルに触れてください</strong></div>
+            <div class="readout-body">
+              <small>取引を選択</small>
+              <strong>マトリックスのセルに触れてください</strong>
+              <span class="readout-sub" id="readout-sub"></span>
+            </div>
             <output></output>
           </div>
         </article>
@@ -121,7 +133,8 @@
             <div><dt>中間投入額</dt><dd id="focus-inputs">—</dd></div>
             <div><dt>粗付加価値額</dt><dd id="focus-value-added">—</dd></div>
             <div><dt>中間財・サービス販売額</dt><dd id="focus-sales">—</dd></div>
-            <div><dt>最終需要額</dt><dd id="focus-demand">—</dd></div>
+            <div><dt>最終需要額（輸入控除前）</dt><dd id="focus-demand">—</dd></div>
+            <div><dt>（控除）輸入</dt><dd id="focus-imports">—</dd></div>
           </dl>
           <div class="composition">
             <div class="composition-heading"><p>生産額の構成</p><span>中間投入 + 粗付加価値</span></div>
@@ -135,62 +148,162 @@
       </div>
     </section>
 
-    <section class="flows" aria-labelledby="flows-title">
+    <section class="flows" id="flows" aria-labelledby="flows-title">
       <div class="section-heading compact">
         <div>
           <p class="section-number">02 / SECTOR CONNECTIONS</p>
           <h2 id="flows-title"><span id="flows-sector">製造業</span>のつながり</h2>
         </div>
-        <p>中間取引の上位5部門。棒の長さは取引額を表します。</p>
+        <div class="section-controls">
+          <p>中間取引の上位5部門（部門名クリックで切替）。</p>
+          <label class="toggle-control">
+            <input type="checkbox" id="exclude-self">
+            <span>自部門内取引を除く</span>
+          </label>
+        </div>
       </div>
       <div class="flow-grid">
         <article class="panel flow-card">
           <div class="flow-card-heading"><span class="flow-icon sell" aria-hidden="true">↗</span><div><p>SALES DESTINATIONS</p><h3>主な販売先</h3></div></div>
           <p class="flow-caption"><b id="sales-sector">製造業</b>から各産業への供給</p>
           <ol class="ranking" id="sales-ranking"></ol>
+          <p class="ranking-note" id="sales-note"></p>
         </article>
         <article class="panel flow-card">
           <div class="flow-card-heading"><span class="flow-icon buy" aria-hidden="true">↙</span><div><p>SUPPLY SOURCES</p><h3>主な調達元</h3></div></div>
           <p class="flow-caption">各産業から<b id="purchases-sector">製造業</b>への供給</p>
           <ol class="ranking" id="purchases-ranking"></ol>
+          <p class="ranking-note" id="purchases-note"></p>
         </article>
       </div>
     </section>
 
-    <section class="demand-section">
+    <section class="demand-section" id="breakdown" aria-labelledby="breakdown-title">
       <div class="section-heading compact">
         <div>
-          <p class="section-number">03 / FINAL DEMAND</p>
-          <h2>最終需要の内訳</h2>
+          <p class="section-number">03 / FINAL DEMAND &amp; VALUE ADDED</p>
+          <h2 id="breakdown-title"><span id="demand-sector">製造業</span>の最終需要と粗付加価値</h2>
         </div>
-        <p><span id="demand-sector">製造業</span>が生産した財・サービスに対する最終需要です。</p>
+        <p>行方向（最終需要）と列方向（粗付加価値）の構成内訳です。</p>
       </div>
-      <article class="panel demand-panel">
-        <div class="demand-total"><p>最終需要合計</p><strong id="demand-total">—</strong><span>兆円</span></div>
-        <div class="demand-chart" id="demand-chart"></div>
-        <p class="note" id="demand-note">在庫純増は負の値になる場合があります。輸入控除前の最終需要です。</p>
-      </article>
+      <div class="breakdown-grid">
+        <article class="panel breakdown-panel">
+          <div class="breakdown-head">
+            <div>
+              <p class="breakdown-kicker">FINAL DEMAND</p>
+              <h3>最終需要の内訳</h3>
+            </div>
+            <div class="demand-total"><p>最終需要合計</p><strong id="demand-total">—</strong><span id="demand-total-unit">兆円</span></div>
+          </div>
+          <div class="demand-chart" id="demand-chart"></div>
+          <p class="note" id="demand-note">在庫純増のほか、屑・副産物の発生や政府サービスの販売収入控除などにより負の値になる項目があります。輸入控除前の最終需要です。</p>
+        </article>
+
+        <article class="panel breakdown-panel">
+          <div class="breakdown-head">
+            <div>
+              <p class="breakdown-kicker">GROSS VALUE ADDED</p>
+              <h3>粗付加価値の内訳</h3>
+            </div>
+            <div class="demand-total"><p>粗付加価値合計</p><strong id="va-total">—</strong><span id="va-total-unit">兆円</span></div>
+          </div>
+          <div class="demand-chart" id="va-chart"></div>
+          <p class="note" id="va-note">家計外消費支出を含む粗付加価値部門計です。（控除）補助金は負の値として計上されます。</p>
+        </article>
+      </div>
     </section>
 
-    <section class="about" id="about">
+    <section class="ripple-section" id="ripple" aria-labelledby="ripple-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="section-number">04 / LEONTIEF RIPPLE EFFECTS</p>
+          <h2 id="ripple-title"><span id="ripple-sector">製造業</span>の生産波及効果</h2>
+        </div>
+        <p>競争輸入型逆行列 [I − (I − M̂)A]⁻¹ による、国内生産誘発額と産業ポジション。</p>
+      </div>
+
+      <div class="ripple-grid">
+        <article class="panel ripple-panel">
+          <div class="ripple-toolbar">
+            <div>
+              <p class="breakdown-kicker">DEMAND SHOCK SIMULATOR</p>
+              <h3>国産品への最終需要（または輸出）が増加したとき</h3>
+            </div>
+            <div class="segmented compact-segmented" role="group" aria-label="需要増加額">
+              <button type="button" data-shock="100000" aria-pressed="false">1,000億円</button>
+              <button type="button" class="active" data-shock="1000000" aria-pressed="true">1兆円</button>
+              <button type="button" data-shock="10000000" aria-pressed="false">10兆円</button>
+            </div>
+          </div>
+
+          <div class="ripple-kpis">
+            <div class="kpi-box accent">
+              <p>総生産誘発額</p>
+              <strong id="ripple-total">—</strong>
+              <small id="ripple-multiplier">波及倍率 —倍</small>
+            </div>
+            <div class="kpi-box">
+              <p>間接波及効果</p>
+              <strong id="ripple-indirect">—</strong>
+              <small id="ripple-direct">直接効果 —</small>
+            </div>
+            <div class="kpi-box">
+              <p>影響力係数</p>
+              <strong id="ripple-power">—</strong>
+              <small id="ripple-power-note">全部門平均 = 1.00</small>
+            </div>
+            <div class="kpi-box">
+              <p>感応度係数</p>
+              <strong id="ripple-sensitivity">—</strong>
+              <small id="ripple-sensitivity-note">全部門平均 = 1.00</small>
+            </div>
+          </div>
+
+          <p class="flow-caption">誘発される国内生産額の上位5部門（クリックで部門切替）</p>
+          <ol class="ranking" id="ripple-ranking"></ol>
+          <p class="note" id="ripple-note">各部門の輸入係数（輸入 ÷ 国内需要）による海外漏出を控除した競争輸入型モデルで試算しています。</p>
+        </article>
+
+        <article class="panel position-panel">
+          <div class="position-head">
+            <p class="breakdown-kicker">SECTOR POSITIONING</p>
+            <h3>影響力係数 × 感応度係数</h3>
+            <p class="position-caption">点をクリックすると部門を切り替えられます（破線は全13部門の平均 1.00）。</p>
+          </div>
+          <div class="scatter-wrap">
+            <svg id="position-chart" class="scatter-svg" viewBox="0 0 420 320" role="img" aria-label="13部門の影響力係数と感応度係数の散布図"></svg>
+          </div>
+          <p class="note" id="position-summary"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
       <div class="about-intro">
         <p class="section-number">ABOUT THE DATA</p>
-        <h2>産業連関表とは</h2>
-        <p>国内経済で1年間に行われた財・サービスの産業間取引を、一つの行列にまとめた統計表です。行からは売り先、列からは投入元を読み取れます。</p>
+        <h2 id="about-title">産業連関表とは</h2>
+        <p>国内経済で1年間に行われた財・サービスの産業間取引を、一つの行列にまとめた統計表です。行（ヨコ）からは財・サービスの販路、列（タテ）からは生産に必要な原材料・付加価値の費用構成を読み取れます。</p>
       </div>
       <div class="about-details">
         <details open>
-          <summary>データの出典と単位</summary>
-          <p>総務省「令和2年（2020年）産業連関表」の取引基本表（生産者価格評価表）、13部門分類を使用しています。原表の単位は百万円、画面の金額は兆円です。数値は原表を機械処理し、行列の合計を検算しています。</p>
+          <summary>データの出典・単位・会計恒等式</summary>
+          <p>総務省「令和2年（2020年）産業連関表」の取引基本表（生産者価格評価表）、13部門分類を使用しています。原表・JSON・CSVの単位は百万円、画面では規模に応じて兆円・億円・百万円で表示します。</p>
+          <p>各部門では、列方向の「中間投入額 ＋ 粗付加価値額 ＝ 国内生産額」と、行方向の「中間販売額 ＋ 最終需要額（輸入控除前） ＋ （控除）輸入 ＝ 国内生産額」が一致します。また、産業連関表上の国内総生産（GDP）は「粗付加価値額 − 家計外消費支出（約9.3兆円）」の約552.2兆円に相当します。</p>
           <a href="https://www.soumu.go.jp/toukei_toukatsu/data/io/2020/io20_00001.html" target="_blank" rel="noopener">総務省の公表ページを見る <span aria-hidden="true">↗</span></a>
         </details>
         <details>
-          <summary>構成比の計算方法</summary>
-          <p>「買い手内の構成比」は、購入側の部門が使う中間投入合計に占める各調達元の割合です。「売り手内の構成比」は、供給側の部門による中間財・サービス販売額に占める各販売先の割合です。</p>
+          <summary>投入係数・構成比・色のスケール</summary>
+          <p>「投入係数」は、買い手部門の国内生産額に対する各部門からの投入割合（aᵢⱼ = xᵢⱼ ÷ Xⱼ）です。「買い手内構成比」は中間投入合計に占める各調達元の割合、「売り手内構成比」は中間販売合計に占める各販売先の割合を表します。</p>
+          <p>マトリックスの濃淡は、製造業同士のような突出して大きい取引だけでなく中小規模のつながりも視認できるよう、平方根スケールで着色しています。</p>
+        </details>
+        <details>
+          <summary>生産波及効果（レオンチェフ逆行列）の計算方法</summary>
+          <p>総務省の産業連関分析で標準的に用いられる競争輸入型逆行列 B = [I − (I − M̂)A]⁻¹ を13部門基本表から算出しています。ここで A は投入係数行列、M̂ は各部門の輸入係数 mᵢ = |輸入ᵢ| ÷ (中間需要ᵢ ＋ 国内最終需要ᵢ) を対角成分とする行列です。</p>
+          <p>影響力係数は各部門の逆行列列和を全部門平均で割った値、感応度係数は行和を全部門平均で割った値で、いずれも1.00を超えると平均より高い波及力・感応度を持ちます。</p>
         </details>
         <details>
           <summary>データをダウンロード</summary>
-          <p>13部門の取引マトリックスと、可視化で使用する集計値をダウンロードできます。</p>
+          <p>13部門の取引マトリックス（CSV）と、部門別統計・粗付加価値内訳・レオンチェフ逆行列を含む可視化データ（JSON）をダウンロードできます。</p>
           <div class="download-links"><a href="data/io-2020-13.csv" download>取引マトリックス CSV</a><a href="data/io-2020-13.json" download>可視化データ JSON</a></div>
         </details>
       </div>
@@ -199,7 +312,7 @@
 
   <footer>
     <div><span class="brand footer-brand">IO JAPAN</span><p>日本の産業構造をひらく、データ可視化。</p></div>
-    <p>出典：総務省 令和2年（2020年）産業連関表<br>表示金額は四捨五入のため、内訳と合計が一致しない場合があります。</p>
+    <p>出典：総務省 令和2年（2020年）産業連関表（13部門分類・生産者価格評価表）<br>表示金額は四捨五入のため、内訳と合計が一致しない場合があります。</p>
   </footer>
   <noscript>この可視化の表示にはJavaScriptが必要です。</noscript>
 </body>
