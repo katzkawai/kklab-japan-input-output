@@ -139,6 +139,24 @@
     $("#readout-sub").textContent = state.mode === "value"
       ? `原表値：${number.format(rawValue)} 百万円`
       : `取引額：${formatAmountText(rawValue)}（${number.format(rawValue)} 百万円）`;
+
+    let plainText = "";
+    if (rawValue === 0) {
+      plainText = `${seller}から${buyer}への直接の中間取引は計上されていません。`;
+    } else if (state.mode === "value") {
+      plainText = row === column
+        ? `${seller}の内部（素材・部品・下請けなど同部門どうし）で ${formatAmountText(rawValue)} の取引が行われました。`
+        : `${seller}が供給した財・サービスのうち ${formatAmountText(rawValue)} 分を、${buyer}が生産のための原材料・サービスとして購入しました。`;
+    } else if (state.mode === "coefficient") {
+      plainText = `${buyer}が100円分の生産を行うために、${seller}から約 ${percent.format(normalizeZero(value, 1))} 円分の財・サービスを仕入れています。`;
+    } else if (state.mode === "input") {
+      const totalIn = data.sectorStats[column].intermediateInputs;
+      plainText = `${buyer}の原材料・サービス仕入れ合計（${formatAmountText(totalIn)}）のうち、${percent.format(normalizeZero(value, 1))}% を${seller}が占めています。`;
+    } else {
+      const totalOut = data.sectorStats[row].intermediateSales;
+      plainText = `${seller}が産業向けに販売した合計（${formatAmountText(totalOut)}）のうち、${percent.format(normalizeZero(value, 1))}% が${buyer}向けです。`;
+    }
+    $("#readout-plain").textContent = plainText;
   }
 
   function renderMatrix() {
@@ -176,7 +194,14 @@
       input: "各買い手部門の中間投入合計に占める調達元別の割合",
       output: "各売り手部門の中間販売合計に占める販売先別の割合",
     };
+    const explainers = {
+      value: "取引額：売り手部門から買い手部門へ1年間に販売された原材料・部品・サービスの金額です。規模の大きさを直感的に比べられます。",
+      coefficient: "投入係数（レシピ表）：買い手部門が「100円分を生産するために、どの産業から何円分を仕入れているか」を示します。人件費や利益（粗付加価値）も含めた国内生産額が分母です。",
+      input: "買い手内構成比：買い手部門が他産業から仕入れる原材料・サービス（中間投入）だけを100%としたときの、調達先シェアです。",
+      output: "売り手内構成比：売り手部門が産業向けに販売する中間取引だけを100%としたときの、主な顧客（販売先）シェアです。",
+    };
     $("#matrix-description").textContent = descriptions[state.mode];
+    $("#mode-explainer").textContent = explainers[state.mode];
     $("#matrix-unit").textContent = state.mode === "value" ? "兆円" : "%";
     $("#legend-max").textContent = state.mode === "value"
       ? `最大 ${formatAmountText(maximum)}`
@@ -614,6 +639,27 @@
     $("#total-value-added").textContent = trillion(data.totals.valueAdded);
     $("#total-demand-note").textContent = `輸入控除前（控除輸入 ${formatAmountText(data.totals.imports)}）`;
     $("#total-va-note").textContent = `GDP相当 ${formatAmountText(data.totals.gdp)}＋家計外消費 ${formatAmountText(data.totals.consumptionOutsideHouseholds)}`;
+    $("#map-intermediate").textContent = formatAmountText(data.totals.intermediateTransactions);
+    $("#map-fd").textContent = formatAmountText(data.totals.finalDemand);
+    $("#map-imports").textContent = `家計・政府・投資・輸出から（控除）輸入 ${formatAmountText(data.totals.imports)} を差し引き`;
+    $("#map-va").textContent = formatAmountText(data.totals.valueAdded);
+    $("#map-gdp").textContent = `雇用者所得・営業余剰など（GDP相当 ${formatAmountText(data.totals.gdp)}）`;
+    $("#map-output").textContent = formatAmountText(data.totals.output);
+
+    $$("[data-case-sector]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const sectorIdx = Number(card.dataset.caseSector);
+        if (card.dataset.caseCell) {
+          const [r, c] = card.dataset.caseCell.split(",").map(Number);
+          state.cell = { row: r, column: c };
+        }
+        selectSector(sectorIdx);
+        const target = card.dataset.caseTarget ? $(card.dataset.caseTarget) : null;
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
 
     data.sectors.forEach((sector, index) => {
       const option = document.createElement("option");

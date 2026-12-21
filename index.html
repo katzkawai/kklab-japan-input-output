@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="総務省「令和2年（2020年）産業連関表」の13部門分類を、取引マトリックス・投入係数・粗付加価値内訳・生産波及効果（レオンチェフ逆行列）で探索できる可視化サイトです。">
+  <meta name="description" content="総務省「令和2年（2020年）産業連関表」の13部門分類を、入門ガイド・取引マトリックス・投入係数・粗付加価値内訳・生産波及効果（レオンチェフ逆行列）で探索できる可視化サイトです。">
   <meta name="theme-color" content="#123f35">
   <meta property="og:title" content="日本の産業連関表｜産業のつながりを、見る。">
-  <meta property="og:description" content="2020年産業連関表（13部門分類）の産業間取引、最終需要・粗付加価値内訳、レオンチェフ逆行列による生産波及効果をブラウザ上で探索できます。">
+  <meta property="og:description" content="2020年産業連関表（13部門分類）の見取り図・入門解説から、産業間取引・最終需要・粗付加価値・生産波及効果までブラウザ上で探索できます。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <title>日本の産業連関表｜産業のつながりを、見る。</title>
@@ -23,10 +23,11 @@
       <span>IO JAPAN</span>
     </a>
     <nav aria-label="ページ内リンク">
+      <a href="#guide">読み方ガイド</a>
       <a href="#explorer">取引を見る</a>
       <a href="#breakdown">需要と付加価値</a>
       <a href="#ripple">波及効果</a>
-      <a href="#about">データについて</a>
+      <a href="#about">用語とデータ</a>
       <a class="source-link" href="https://www.soumu.go.jp/toukei_toukatsu/data/io/2020/io20_00001.html" target="_blank" rel="noopener">総務省 原表 <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -36,9 +37,13 @@
       <div class="hero-copy">
         <p class="eyebrow">2020 INPUT–OUTPUT TABLES</p>
         <h1>産業のつながりを、<br><em>見る。</em></h1>
-        <p class="hero-lead">どの産業が、どの産業に、どれだけの財・サービスを供給しているのか。日本の産業連関表を、13部門の取引マトリックス・付加価値構造・生産波及効果で探索できます。</p>
+        <p class="hero-lead">どの産業が、どの産業に、どれだけの財・サービスを供給しているのか。日本の産業連関表を、入門ガイドとともに13部門の取引マトリックス・付加価値構造・生産波及効果で探索できます。</p>
         <div class="hero-tags" aria-label="データの条件">
           <span>2020年</span><span>13部門分類</span><span>生産者価格評価</span><span>レオンチェフ逆行列</span>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-link primary" href="#guide">はじめての読み方ガイド <span aria-hidden="true">↓</span></a>
+          <a class="hero-link" href="#explorer">取引マトリックスを見る <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -54,12 +59,12 @@
       <article class="summary-card">
         <p>国内生産額</p>
         <strong id="total-output">—</strong><span>兆円</span>
-        <small>13部門の国内生産額合計</small>
+        <small>13部門が1年間に国内で生み出した財・サービスの総額</small>
       </article>
       <article class="summary-card">
         <p>産業間取引額</p>
         <strong id="total-intermediate">—</strong><span>兆円</span>
-        <small>内生部門間の中間取引</small>
+        <small>原材料や部品など、産業どうしで売買された中間取引</small>
       </article>
       <article class="summary-card">
         <p>最終需要額</p>
@@ -73,13 +78,117 @@
       </article>
     </section>
 
+    <section class="guide-section" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-number">00 / BEGINNER'S GUIDE</p>
+          <h2 id="guide-title">まずは3分でわかる、産業連関表の見取り図</h2>
+        </div>
+        <p class="reading-guide">産業連関表は「日本経済全体の家計簿兼レシピ表」です。<br><strong>ヨコ（販路）</strong>と<strong>タテ（費用）</strong>の2方向から同じ経済を読み解きます。</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="panel guide-story">
+          <h3>ヨコとタテ、2つの読み方</h3>
+          <p class="guide-lead">たとえば1台の車や1軒の家を作るには、鉄鋼・電気・運送などの<strong>原材料やサービス（中間投入）</strong>と、働く人の賃金や企業の利益・設備の償却といった<strong>新たに生み出す価値（粗付加価値）</strong>が必要です。産業連関表は、こうした1年間の取引をひとつの大きな表にまとめたものです。</p>
+
+          <div class="direction-cards">
+            <div class="direction-card row-card">
+              <span class="direction-badge">ヨコ（行）を読む</span>
+              <h4>どこに、いくら売ったか（販路）</h4>
+              <p>左から右へたどると、ある産業が作った財・サービスが「他の産業の原材料（中間需要）」と「家計・政府・投資・輸出（最終需要）」にどれだけ売られたかがわかります。輸入品分を差し引くと国内生産額になります。</p>
+              <p class="equation">中間販売 ＋ 最終需要 ＋（控除）輸入 ＝ <strong>国内生産額</strong></p>
+            </div>
+            <div class="direction-card col-card">
+              <span class="direction-badge">タテ（列）を読む</span>
+              <h4>何を使って、いくらで作ったか（費用構成）</h4>
+              <p>上から下へたどると、ある産業が生産するために「どの産業からどれだけ仕入れたか（中間投入）」と「賃金・利益などをどれだけ生み出したか（粗付加価値）」という費用構造（レシピ）がわかります。</p>
+              <p class="equation">中間投入 ＋ 粗付加価値 ＝ <strong>国内生産額</strong></p>
+            </div>
+          </div>
+
+          <p class="guide-takeaway"><strong>ポイント：</strong>どの部門でも「売れた額（ヨコの計）」と「作るのにかかった費用＋付加価値（タテの計）」は必ず同じ<strong>国内生産額</strong>に一致します。また、各産業が仕入れた原材料（中間投入）を二重に数えず「粗付加価値」だけを合計すると、国の経済規模である<strong>GDP（国内総生産）</strong>につながります。</p>
+        </article>
+
+        <article class="panel schematic-panel" aria-label="産業連関表の4ブロック構造図">
+          <div class="schematic-head">
+            <p class="breakdown-kicker">STRUCTURE MAP</p>
+            <h3>産業連関表の4つのブロック</h3>
+            <p>各ブロックをクリックすると、このページ内の該当セクションへ移動します。</p>
+          </div>
+          <div class="io-map">
+            <div class="io-map-axis-top"><span>買い手（需要側）→</span></div>
+            <div class="io-map-grid">
+              <a class="io-block block-matrix" href="#explorer">
+                <span class="io-block-tag">① 内生部門（13 × 13）</span>
+                <strong>産業どうしの取引</strong>
+                <em id="map-intermediate">—</em>
+                <small>原材料・部品・業務サービスの売買（中間需要＝中間投入）</small>
+              </a>
+              <a class="io-block block-fd" href="#breakdown">
+                <span class="io-block-tag">② 最終需要 ＋ 控除輸入</span>
+                <strong>最終的な行き先</strong>
+                <em id="map-fd">—</em>
+                <small id="map-imports">家計消費・政府消費・投資・輸出から輸入を控除</small>
+              </a>
+              <a class="io-block block-va" href="#breakdown">
+                <span class="io-block-tag">③ 粗付加価値部門</span>
+                <strong>新たに生まれた価値</strong>
+                <em id="map-va">—</em>
+                <small id="map-gdp">雇用者所得・営業余剰・固定資本減耗など（GDPの源泉）</small>
+              </a>
+              <a class="io-block block-total" href="#ripple">
+                <span class="io-block-tag">④ 波及分析へ</span>
+                <strong>日本全体の生産額</strong>
+                <em id="map-output">—</em>
+                <small>①＋②＝①＋③。この構造から生産波及効果も試算できます →</small>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="guide-cases">
+        <div class="guide-cases-head">
+          <h3>実データで体験する、4つの読み解きポイント</h3>
+          <p>カードをクリックすると該当部門に切り替わり、特徴がよく表れるグラフへ移動します。</p>
+        </div>
+        <div class="case-grid">
+          <button type="button" class="case-card" data-case-sector="2" data-case-target="#explorer" data-case-cell="2,2">
+            <span class="case-kicker">CASE 01 · サプライチェーン</span>
+            <strong>製造業は「製造業どうし」の取引が最大</strong>
+            <p>部品・素材から完成品まで多段階の加工を行うため、自部門内取引が119.1兆円にのぼり、波及倍率も13部門で最も高い1.93倍になります。</p>
+            <span class="case-cta">製造業のマトリックスを見る →</span>
+          </button>
+          <button type="button" class="case-card" data-case-sector="1" data-case-target="#explorer" data-case-cell="1,2">
+            <span class="case-kicker">CASE 02 · 輸入マイナス</span>
+            <strong>「鉱業」はなぜ販売額より国内生産が極端に小さい？</strong>
+            <p>原油や天然ガスなどの多くを海外から輸入しているため、中間販売14.4兆円に対し（控除）輸入が−13.9兆円となり、国内生産額は0.5兆円です。</p>
+            <span class="case-cta">鉱業の収支バランスを見る →</span>
+          </button>
+          <button type="button" class="case-card" data-case-sector="7" data-case-target="#breakdown">
+            <span class="case-kicker">CASE 03 · 付加価値率</span>
+            <strong>「不動産」は生産額の約8割が粗付加価値</strong>
+            <p>原材料を大量に仕入れる製造業とは対照的に、不動産は中間投入が少なく、営業余剰や固定資本減耗（帰属家賃を含む）が付加価値の大半を占めます。</p>
+            <span class="case-cta">不動産の粗付加価値を見る →</span>
+          </button>
+          <button type="button" class="case-card" data-case-sector="10" data-case-target="#breakdown">
+            <span class="case-kicker">CASE 04 · 政府の役割</span>
+            <strong>「公務」の98%は最終需要（主に一般政府消費支出）</strong>
+            <p>行政サービスは他産業へ原材料として販売されるのではなく、社会全体向けの最終需要として計上されるため、他産業への中間販売はほぼゼロです。</p>
+            <span class="case-cta">公務の最終需要を見る →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="explorer" id="explorer" aria-labelledby="explorer-title">
       <div class="section-heading">
         <div>
           <p class="section-number">01 / TRANSACTION MATRIX</p>
           <h2 id="explorer-title">13部門の取引マトリックス</h2>
         </div>
-        <p class="reading-guide"><span aria-hidden="true">→</span> 行が「売り手」、列が「買い手」です。<br>色が濃いほど値が大きく、行・列の見出しから部門を切り替えられます。</p>
+        <p class="reading-guide"><span aria-hidden="true">→</span> 行（ヨコ）が「売り手」、列（タテ）が「買い手」です。<br>セルに触れると取引の読み方を文章で表示し、行・列の見出しから部門を切り替えられます。</p>
       </div>
 
       <div class="toolbar">
@@ -93,6 +202,8 @@
           <select id="sector-select"></select>
         </label>
       </div>
+
+      <p class="mode-explainer" id="mode-explainer">取引額：売り手部門から買い手部門へ1年間に販売された原材料・部品・サービスの金額です。</p>
 
       <div class="matrix-layout">
         <article class="panel matrix-panel">
@@ -117,6 +228,7 @@
               <small>取引を選択</small>
               <strong>マトリックスのセルに触れてください</strong>
               <span class="readout-sub" id="readout-sub"></span>
+              <span class="readout-plain" id="readout-plain"></span>
             </div>
             <output></output>
           </div>
@@ -130,18 +242,18 @@
             <strong id="focus-output">—</strong><span>兆円</span>
           </div>
           <dl class="focus-stats">
-            <div><dt>中間投入額</dt><dd id="focus-inputs">—</dd></div>
-            <div><dt>粗付加価値額</dt><dd id="focus-value-added">—</dd></div>
-            <div><dt>中間財・サービス販売額</dt><dd id="focus-sales">—</dd></div>
-            <div><dt>最終需要額（輸入控除前）</dt><dd id="focus-demand">—</dd></div>
-            <div><dt>（控除）輸入</dt><dd id="focus-imports">—</dd></div>
+            <div><dt>中間投入額<span>（タテ・仕入れ）</span></dt><dd id="focus-inputs">—</dd></div>
+            <div><dt>粗付加価値額<span>（タテ・生み出した価値）</span></dt><dd id="focus-value-added">—</dd></div>
+            <div><dt>中間財・サービス販売額<span>（ヨコ・産業向け）</span></dt><dd id="focus-sales">—</dd></div>
+            <div><dt>最終需要額<span>（ヨコ・輸入控除前）</span></dt><dd id="focus-demand">—</dd></div>
+            <div><dt>（控除）輸入<span>（ヨコ・海外からの供給）</span></dt><dd id="focus-imports">—</dd></div>
           </dl>
           <div class="composition">
-            <div class="composition-heading"><p>生産額の構成</p><span>中間投入 + 粗付加価値</span></div>
+            <div class="composition-heading"><p>生産額の構成（タテの割合）</p><span>中間投入率 vs 粗付加価値率</span></div>
             <div class="stacked-bar" id="production-bar" aria-hidden="true"></div>
             <div class="composition-legend">
-              <span><i class="input-color"></i>中間投入 <b id="input-share">—</b></span>
-              <span><i class="value-color"></i>粗付加価値 <b id="value-share">—</b></span>
+              <span><i class="input-color"></i>中間投入率 <b id="input-share">—</b></span>
+              <span><i class="value-color"></i>粗付加価値率 <b id="value-share">—</b></span>
             </div>
           </div>
         </aside>
@@ -164,14 +276,14 @@
       </div>
       <div class="flow-grid">
         <article class="panel flow-card">
-          <div class="flow-card-heading"><span class="flow-icon sell" aria-hidden="true">↗</span><div><p>SALES DESTINATIONS</p><h3>主な販売先</h3></div></div>
-          <p class="flow-caption"><b id="sales-sector">製造業</b>から各産業への供給</p>
+          <div class="flow-card-heading"><span class="flow-icon sell" aria-hidden="true">↗</span><div><p>SALES DESTINATIONS</p><h3>主な販売先（ヨコの上位）</h3></div></div>
+          <p class="flow-caption"><b id="sales-sector">製造業</b>から各産業への供給（他の産業が原材料・サービスとして購入）</p>
           <ol class="ranking" id="sales-ranking"></ol>
           <p class="ranking-note" id="sales-note"></p>
         </article>
         <article class="panel flow-card">
-          <div class="flow-card-heading"><span class="flow-icon buy" aria-hidden="true">↙</span><div><p>SUPPLY SOURCES</p><h3>主な調達元</h3></div></div>
-          <p class="flow-caption">各産業から<b id="purchases-sector">製造業</b>への供給</p>
+          <div class="flow-card-heading"><span class="flow-icon buy" aria-hidden="true">↙</span><div><p>SUPPLY SOURCES</p><h3>主な調達元（タテの上位）</h3></div></div>
+          <p class="flow-caption">各産業から<b id="purchases-sector">製造業</b>への供給（生産のために仕入れる原材料・サービス）</p>
           <ol class="ranking" id="purchases-ranking"></ol>
           <p class="ranking-note" id="purchases-note"></p>
         </article>
@@ -184,17 +296,18 @@
           <p class="section-number">03 / FINAL DEMAND &amp; VALUE ADDED</p>
           <h2 id="breakdown-title"><span id="demand-sector">製造業</span>の最終需要と粗付加価値</h2>
         </div>
-        <p>行方向（最終需要）と列方向（粗付加価値）の構成内訳です。</p>
+        <p>行方向の「最終的な使われ方（最終需要）」と、列方向の「新たに生まれた価値（粗付加価値）」の内訳です。</p>
       </div>
       <div class="breakdown-grid">
         <article class="panel breakdown-panel">
           <div class="breakdown-head">
             <div>
-              <p class="breakdown-kicker">FINAL DEMAND</p>
+              <p class="breakdown-kicker">FINAL DEMAND · ヨコの右側</p>
               <h3>最終需要の内訳</h3>
             </div>
             <div class="demand-total"><p>最終需要合計</p><strong id="demand-total">—</strong><span id="demand-total-unit">兆円</span></div>
           </div>
+          <p class="panel-intro">他の産業の原材料にならず、家計・政府・設備投資・輸出など「最終的なユーザー」へ渡った金額の内訳です。</p>
           <div class="demand-chart" id="demand-chart"></div>
           <p class="note" id="demand-note">在庫純増のほか、屑・副産物の発生や政府サービスの販売収入控除などにより負の値になる項目があります。輸入控除前の最終需要です。</p>
         </article>
@@ -202,11 +315,12 @@
         <article class="panel breakdown-panel">
           <div class="breakdown-head">
             <div>
-              <p class="breakdown-kicker">GROSS VALUE ADDED</p>
+              <p class="breakdown-kicker">GROSS VALUE ADDED · タテの下側</p>
               <h3>粗付加価値の内訳</h3>
             </div>
             <div class="demand-total"><p>粗付加価値合計</p><strong id="va-total">—</strong><span id="va-total-unit">兆円</span></div>
           </div>
+          <p class="panel-intro">仕入れた原材料に人の働き・設備・技術を加えて新たに生み出した価値（賃金・利益・設備償却・税など）の内訳です。</p>
           <div class="demand-chart" id="va-chart"></div>
           <p class="note" id="va-note">家計外消費支出を含む粗付加価値部門計です。（控除）補助金は負の値として計上されます。</p>
         </article>
@@ -219,7 +333,15 @@
           <p class="section-number">04 / LEONTIEF RIPPLE EFFECTS</p>
           <h2 id="ripple-title"><span id="ripple-sector">製造業</span>の生産波及効果</h2>
         </div>
-        <p>競争輸入型逆行列 [I − (I − M̂)A]⁻¹ による、国内生産誘発額と産業ポジション。</p>
+        <p>ある産業への需要が増えると、原材料の発注を通じて他の産業にも連鎖的に生産が広がります（レオンチェフ逆行列分析）。</p>
+      </div>
+
+      <div class="ripple-explainer-strip">
+        <div><strong>直接効果（1次）</strong><span>需要が増えた部門自身の生産増</span></div>
+        <span class="strip-plus" aria-hidden="true">＋</span>
+        <div><strong>間接波及効果（2次・3次…）</strong><span>原材料や部品・電力・運輸などの連鎖的な発注増（輸入への漏出を除く）</span></div>
+        <span class="strip-plus" aria-hidden="true">＝</span>
+        <div><strong>総生産誘発額</strong><span>日本全体で生まれる生産額の合計（倍率＝逆行列係数の列和）</span></div>
       </div>
 
       <div class="ripple-grid">
@@ -268,7 +390,7 @@
           <div class="position-head">
             <p class="breakdown-kicker">SECTOR POSITIONING</p>
             <h3>影響力係数 × 感応度係数</h3>
-            <p class="position-caption">点をクリックすると部門を切り替えられます（破線は全13部門の平均 1.00）。</p>
+            <p class="position-caption">右に行くほど「他産業を引っ張る力」が強く、上に行くほど「他産業の好不況の影響を受けやすい」ことを示します（点をクリックで切替）。</p>
           </div>
           <div class="scatter-wrap">
             <svg id="position-chart" class="scatter-svg" viewBox="0 0 420 320" role="img" aria-label="13部門の影響力係数と感応度係数の散布図"></svg>
@@ -280,31 +402,54 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about-intro">
-        <p class="section-number">ABOUT THE DATA</p>
-        <h2 id="about-title">産業連関表とは</h2>
-        <p>国内経済で1年間に行われた財・サービスの産業間取引を、一つの行列にまとめた統計表です。行（ヨコ）からは財・サービスの販路、列（タテ）からは生産に必要な原材料・付加価値の費用構成を読み取れます。</p>
+        <p class="section-number">LEARN MORE &amp; GLOSSARY</p>
+        <h2 id="about-title">用語としくみの<br>くわしい解説</h2>
+        <p>産業連関表を学び始めたときに疑問になりやすい「GDPとの関係」「輸入や補助金のマイナス」「投入係数と構成比の違い」「レオンチェフ逆行列の意味」をまとめました。</p>
+        <div class="glossary-quick">
+          <p class="glossary-quick-title">基本の3式</p>
+          <ul>
+            <li><span>タテ（費用）</span><code>国内生産額 = 中間投入 + 粗付加価値</code></li>
+            <li><span>ヨコ（販路）</span><code>国内生産額 = 中間販売 + 最終需要 + 輸入(控除)</code></li>
+            <li><span>GDP相当額</span><code>GDP = 粗付加価値計 − 家計外消費支出</code></li>
+          </ul>
+        </div>
       </div>
       <div class="about-details">
         <details open>
-          <summary>データの出典・単位・会計恒等式</summary>
-          <p>総務省「令和2年（2020年）産業連関表」の取引基本表（生産者価格評価表）、13部門分類を使用しています。原表・JSON・CSVの単位は百万円、画面では規模に応じて兆円・億円・百万円で表示します。</p>
-          <p>各部門では、列方向の「中間投入額 ＋ 粗付加価値額 ＝ 国内生産額」と、行方向の「中間販売額 ＋ 最終需要額（輸入控除前） ＋ （控除）輸入 ＝ 国内生産額」が一致します。また、産業連関表上の国内総生産（GDP）は「粗付加価値額 − 家計外消費支出（約9.3兆円）」の約552.2兆円に相当します。</p>
+          <summary>1. データの出典・単位・「生産者価格評価」とは？</summary>
+          <p>総務省など関係府省庁が5年ごとに共同作成する「令和2年（2020年）産業連関表」のうち、全体像をつかみやすい<strong>13部門分類の取引基本表（生産者価格評価表）</strong>を使用しています。原表・JSON・CSVの単位は百万円、画面では規模に応じて兆円・億円・百万円で表示しています。</p>
+          <p><strong>生産者価格評価</strong>とは、財・サービスの金額を「工場出荷価格（生産者の手取り価格）」で記録し、卸売・小売のマージンは「商業」部門、運賃は「運輸・郵便」部門の取引として別々に計上する方法です。これにより、商業や物流が経済全体でどれほど大きな役割を果たしているかも明確に見えます。</p>
           <a href="https://www.soumu.go.jp/toukei_toukatsu/data/io/2020/io20_00001.html" target="_blank" rel="noopener">総務省の公表ページを見る <span aria-hidden="true">↗</span></a>
         </details>
         <details>
-          <summary>投入係数・構成比・色のスケール</summary>
-          <p>「投入係数」は、買い手部門の国内生産額に対する各部門からの投入割合（aᵢⱼ = xᵢⱼ ÷ Xⱼ）です。「買い手内構成比」は中間投入合計に占める各調達元の割合、「売り手内構成比」は中間販売合計に占める各販売先の割合を表します。</p>
-          <p>マトリックスの濃淡は、製造業同士のような突出して大きい取引だけでなく中小規模のつながりも視認できるよう、平方根スケールで着色しています。</p>
+          <summary>2. なぜ「粗付加価値」を足すとGDPになるの？（二重計算と家計外消費支出）</summary>
+          <p>たとえば、農家が100円の小麦を作り、製粉会社がそれを仕入れて200円の小麦粉にし、パン屋がそれを仕入れて400円のパンを売ったとします。売上（国内生産額）を単純に全部足すと <code>100 + 200 + 400 = 700円</code> になり、小麦の代金が何度も二重に数えられてしまいます。</p>
+          <p>そこで各段階で「仕入れ（中間投入）」を引いた<strong>粗付加価値</strong>だけを見ると、<code>100 + (200−100) + (400−200) = 400円</code> となり、最終的なパンの価値（最終需要）とぴったり一致します。これがGDP（国内総生産）の基本原理です。</p>
+          <p>なお日本の産業連関表には、企業の接待交際費や福利厚生費などをまとめる<strong>家計外消費支出（約9.3兆円）</strong>という独自項目があり、粗付加価値側と最終需要側の両方に同額が計上されています。そのため、国民経済計算（SNA）のGDP概念に対応させる際は「粗付加価値計（561.5兆円） − 家計外消費支出（9.3兆円） ＝ 約552.2兆円」として見ます。</p>
         </details>
         <details>
-          <summary>生産波及効果（レオンチェフ逆行列）の計算方法</summary>
-          <p>総務省の産業連関分析で標準的に用いられる競争輸入型逆行列 B = [I − (I − M̂)A]⁻¹ を13部門基本表から算出しています。ここで A は投入係数行列、M̂ は各部門の輸入係数 mᵢ = |輸入ᵢ| ÷ (中間需要ᵢ ＋ 国内最終需要ᵢ) を対角成分とする行列です。</p>
-          <p>影響力係数は各部門の逆行列列和を全部門平均で割った値、感応度係数は行和を全部門平均で割った値で、いずれも1.00を超えると平均より高い波及力・感応度を持ちます。</p>
+          <summary>3. なぜ「輸入」「補助金」「最終需要」にマイナスがあるの？</summary>
+          <p><strong>（控除）輸入がマイナスになる理由：</strong>産業連関表の「中間需要」と「最終需要」には、国産品と輸入品が区別されずに合計されています（競争輸入型）。そのため、需要の合計から「海外から輸入した分」をマイナス項目として差し引くことで、右端の合計が「日本国内で生産した額（国内生産額）」に一致します。原油などを海外に頼る「鉱業」で輸入が大きなマイナスになるのはこのためです。</p>
+          <p><strong>（控除）補助金がマイナスになる理由：</strong>粗付加価値部門の「間接税」は価格を押し上げるプラス要因である一方、国や自治体から企業に支給される「経常補助金」は生産者価格を引き下げる要因となるため、控除項目として負の値で計上されます。</p>
+          <p><strong>最終需要の一部がマイナスになる理由：</strong>「在庫純増」は前年より在庫が減った（取り崩した）場合にマイナスになります。また、「電気・ガス・水道」の一般政府消費支出が負値になっているのは、上下水道などのサービス提供に伴う販売収入が控除されるためであり、「鉱業」の負値は屑・副産物の発生に伴う調整によるものです。</p>
         </details>
         <details>
-          <summary>データをダウンロード</summary>
-          <p>13部門の取引マトリックス（CSV）と、部門別統計・粗付加価値内訳・レオンチェフ逆行列を含む可視化データ（JSON）をダウンロードできます。</p>
-          <div class="download-links"><a href="data/io-2020-13.csv" download>取引マトリックス CSV</a><a href="data/io-2020-13.json" download>可視化データ JSON</a></div>
+          <summary>4. 「投入係数」「買い手内構成比」「売り手内構成比」の違いと色のスケール</summary>
+          <p><strong>投入係数（aᵢⱼ = xᵢⱼ ÷ 国内生産額ⱼ）：</strong>買い手部門が「100円分の財・サービスを生産するために、どの産業から何円分の原材料を仕入れているか」を示す、産業連関分析で最も重要な指標です。たとえば建設の対製造業投入係数が約26.9%なら、建設生産額100円のうち約27円分が製造業からの資材・部材の仕入れであることを意味します。</p>
+          <p><strong>買い手内構成比（xᵢⱼ ÷ 中間投入合計ⱼ）：</strong>人件費や利益（粗付加価値）を除いた「原材料・サービスの仕入れ総額」の中で、どの部門からの調達シェアが大きいかを見ます。</p>
+          <p><strong>売り手内構成比（xᵢⱼ ÷ 中間販売合計ᵢ）：</strong>売り手部門が他産業へ販売した総額のうち、どの買い手部門向けの比率が高いか（主な顧客構成）を見ます。</p>
+          <p><strong>色のスケール：</strong>製造業どうし（119.1兆円）のような突出して大きい取引だけでなく、中小規模のつながりも視認できるよう、平方根スケールで濃淡をつけています。</p>
+        </details>
+        <details>
+          <summary>5. 「生産波及効果（レオンチェフ逆行列）」「影響力係数」「感応度係数」のしくみ</summary>
+          <p>ある部門に新たな需要が生まれると、その部門が生産を増やす（<strong>直接効果</strong>）だけでなく、必要な部品や電気・輸送を他部門に発注し、発注を受けた部門もさらに別の部門へ発注する……という連鎖が無限に続きます。この「直接効果＋すべての間接波及効果の合計」を一度に求める行列が<strong>レオンチェフ逆行列</strong>です。</p>
+          <p>本サイトでは、総務省の産業連関分析で標準的に使われる<strong>競争輸入型逆行列 B = [I − (I − M̂)A]⁻¹</strong>を13部門基本表から算出しています。ここで <code>A</code> は投入係数行列、<code>M̂</code> は各部門の輸入係数 <code>mᵢ = |輸入ᵢ| ÷ (中間需要ᵢ ＋ 国内最終需要ᵢ)</code> を対角に並べた行列です。輸入係数が大きい部門ほど、需要増の一部が海外への輸入として漏れ出すため、国内への波及は抑えられます。</p>
+          <p><strong>影響力係数</strong>は各部門の逆行列の列和（波及倍率）を全13部門の平均（1.63倍）で割った値で、<strong>1.00超なら「自分が需要を増やすと他産業を強く引っ張る」</strong>ことを示します。<strong>感応度係数</strong>は行和を全部門平均で割った値で、<strong>1.00超なら「世の中全体の需要が増えたときに、供給役として忙しくなりやすい」</strong>ことを示します。</p>
+        </details>
+        <details>
+          <summary>6. データをダウンロード</summary>
+          <p>13部門の取引マトリックス（CSV）と、部門別統計・粗付加価値6項目・最終需要6項目・レオンチェフ逆行列を含む可視化データ（JSON）をダウンロードできます。表計算ソフトやPythonでの学習・検算にも活用できます。</p>
+          <div class="download-links"><a href="data/io-2020-13.csv" download>取引マトリックス CSV</a><a href="data/io-2020-13.json" download>可視化・分析データ JSON</a></div>
         </details>
       </div>
     </section>
